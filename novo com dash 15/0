@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Recrutamento - Dark Edition</title>
+    <style>
+        /* TEMA ESCURO E CORES */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .menu {
+            background-color: #1e1e1e;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #007bff;
+        }
+
+        .menu span { cursor: pointer; color: #007bff; font-weight: bold; transition: 0.3s; }
+        .menu span:hover { color: #211ed4; }
+
+        .pagina {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #007bff;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+            width: 100%;
+            max-width: 550px;
+            display: none;
+        }
+
+        .pagina-ativa { display: block; }
+
+        h2 { color: #007bff; text-align: center; margin-bottom: 30px; text-transform: uppercase; }
+
+        .campo-grupo { margin-bottom: 20px; }
+
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #007bff; }
+
+        input, select, textarea {
+            width: 100%; padding: 12px; background-color: #2c2c2c;
+            border: 1px solid #444; border-radius: 6px; color: white;
+            font-size: 15px; box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus { border-color: #007bff; outline: none; box-shadow: 0 0 8px rgba(0, 123, 255, 0.5); }
+
+        button {
+            width: 100%; padding: 15px; background-color: #007bff;
+            color: white; border: none; border-radius: 6px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            transition: 0.3s; text-transform: uppercase;
+        }
+
+        button:hover { background-color: #0056b3; box-shadow: 0 0 20px rgba(0, 123, 255, 0.6); }
+
+        /* DASHBOARD */
+        #dashboard-container { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; width: 100%; max-width: 550px; }
+        .card { background-color: #2c2c2c; padding: 20px; border-radius: 8px; text-align: center; flex: 1; min-width: 120px; border: 1px solid #007bff; }
+        .card h3 { font-size: 0.8em; margin: 0; color: #e0e0e0; }
+        .card p { font-size: 2em; margin: 10px 0 0 0; color: #007bff; font-weight: bold; }
+
+        /* RESULTADO */
+        #painel-concluido {
+            margin-top: 40px; display: none; background-color: #1e1e1e;
+            border: 2px solid #28a745; padding: 25px; border-radius: 12px;
+            width: 100%; max-width: 550px; animation: fadeIn 0.5s ease-in;
+        }
+
+        .dado-exibido { padding: 10px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; }
+        .dado-exibido span { color: #007bff; font-weight: bold; }
+
+        .frase-sucesso { text-align: center; color: #28a745; font-size: 1.5em; font-weight: bold; margin-top: 20px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <span onclick="navegar('inicio')">Início</span>
+        <span onclick="navegar('funcionarios')">Funcionários</span>
+        <span onclick="navegar('gerente')">Gerente</span>
+        <span onclick="navegar('jovem-aprendiz')">Jovem Aprendiz</span>
+    </div>
+
+    <div id="inicio" class="pagina pagina-ativa">
+        <h2>Dashboard</h2>
+        <div id="dashboard-container">
+            <div class="card">
+                <h3>Funcionários</h3>
+                <p id="cont-func">0</p>
+            </div>
+            <div class="card">
+                <h3>Gerentes</h3>
+                <p id="cont-gerente">0</p>
+            </div>
+            <div class="card">
+                <h3>Jovens</h3>
+                <p id="cont-jovem">0</p>
+            </div>
+        </div>
+       
+    </div>
+
+    <div id="funcionarios" class="pagina">
+        <h2>Inscrição Funcionários</h2>
+        <form onsubmit="processarCadastro(event, 'func')">
+            <div class="campo-grupo">
+                <label>Nome Completo</label>
+                <input type="text" name="nome" placeholder="Seu nome" required>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="campo-grupo" style="flex: 2;">
+                    <label>E-mail</label>
+                    <input type="email" name="email" placeholder="email@empresa.com" required>
+                </div>
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Telefone</label>
+                    <input type="tel" name="tel" placeholder="(00) 00000-0000" required>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Nascimento</label>
+                    <input type="date" name="nascimento" required>
+                </div>
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Escolaridade</label>
+                    <select name="escolaridade">
+                        <option value="Médio">Ensino Médio</option>
+                        <option value="Superior">Ensino Superior</option>
+                        <option value="Técnico">Técnico</option>
+                    </select>
+                </div>
+            </div>
+            <div class="campo-grupo">
+                <label>Curso / Formação</label>
+                <input type="text" name="curso" placeholder="Nome do curso" required>
+            </div>
+            <div class="campo-grupo">
+                <label>Experiência Anterior</label>
+                <textarea name="experiencia" rows="3" placeholder="Resumo das suas atividades..."></textarea>
+            </div>
+            <button type="submit">Finalizar Cadastro</button>
+        </form>    
+    </div>
+
+    <div id="jovem-aprendiz" class="pagina">
+        <h2>Inscrição Jovem Aprendiz</h2>
+        <form onsubmit="processarCadastro(event, 'jovem')">
+            <div class="campo-grupo">
+                <label>Nome Completo</label>
+                <input type="text" name="nome" placeholder="Seu nome" required>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="campo-grupo" style="flex: 2;">
+                    <label>E-mail</label>
+                    <input type="email" name="email" placeholder="email@empresa.com" required>
+                </div>
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Telefone</label>
+                    <input type="tel" name="tel" placeholder="(00) 00000-0000" required>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Nascimento</label>
+                    <input type="date" name="nascimento" required>
+                </div>
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Escolaridade</label>
+                    <select name="escolaridade">
+                        <option value="Médio">Ensino Médio</option>
+                        <option value="Técnico">Técnico</option>
+                        <option value="Superior">Ensino Superior</option>
+                    </select>
+                </div>
+            </div>
+            <div class="campo-grupo">
+                <label>Curso / Formação</label>
+                <input type="text" name="curso" placeholder="Nome do curso" required>
+            </div>
+            <div class="campo-grupo">
+                <label>Experiência Anterior</label>
+                <textarea name="experiencia" rows="3" placeholder="Resumo das suas atividades..."></textarea>
+            </div>
+            <button type="submit">Finalizar Cadastro</button>
+        </form>
+    </div>
+
+    <div id="gerente" class="pagina">
+        <h2>Inscrição Gerente</h2>
+        <form onsubmit="processarCadastro(event, 'gerente')">
+            <div class="campo-grupo">
+                <label>Nome Completo</label>
+                <input type="text" name="nome" placeholder="Seu nome" required>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="campo-grupo" style="flex: 2;">
+                    <label>E-mail</label>
+                    <input type="email" name="email" placeholder="email@empresa.com" required>
+                </div>
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Telefone</label>
+                    <input type="tel" name="tel" placeholder="(00) 00000-0000" required>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Nascimento</label>
+                    <input type="date" name="nascimento" required>
+                </div>
+                <div class="campo-grupo" style="flex: 1;">
+                    <label>Escolaridade</label>
+                    <select name="escolaridade">
+                        <option value="Superior">Ensino Superior</option>
+                        <option value="Técnico">Técnico</option>
+                    </select>
+                </div>
+            </div>
+            <div class="campo-grupo">
+                <label>Curso / Formação</label>
+                <input type="text" name="curso" placeholder="Nome do curso" required>
+            </div>
+            <div class="campo-grupo">
+                <label>Experiência Anterior</label>
+                <textarea name="experiencia" rows="3" placeholder="Resumo das suas atividades..."></textarea>
+            </div>
+            <button type="submit">Finalizar Cadastro</button>
+        </form>
+    </div>
+
+    <div id="painel-concluido">
+        <h2 style="color: #28a745;">Dados Recebidos</h2>
+        <div id="listaDados"></div>
+        <div id="status-analise" style="margin-top: 20px; padding: 15px; background: rgba(0, 123, 255, 0.1); border: 1px dashed #007bff; border-radius: 8px; text-align: center;">
+            <p style="color: #e0e0e0; margin: 0; font-style: italic;">
+                "Seus dados foram enviados para a nossa equipe de RH e já estão em fase de análise. Entraremos em contato em breve."
+            </p>
+        </div>
+        <div class="frase-sucesso">Formulário Concluído</div>
+    </div>
+
+    <script>
+        function navegar(pagina){
+            const paginas = document.getElementsByClassName("pagina");
+            for(let i = 0; i < paginas.length; i++){
+                paginas[i].classList.remove("pagina-ativa");
+            }
+            document.getElementById(pagina).classList.add("pagina-ativa");
+            if(pagina === 'inicio') atualizarDashboard();
+        }
+
+        function processarCadastro(e, tipo) {
+            e.preventDefault();
+            const form = e.target;
+            const dados = new FormData(form);
+
+            // Monta a exibição com os dados específicos deste formulário
+            const lista = document.getElementById('listaDados');
+            lista.innerHTML = `
+                <div class="dado-exibido"><span>Nome:</span> ${dados.get('nome')}</div>
+                <div class="dado-exibido"><span>E-mail:</span> ${dados.get('email')}</div>
+                <div class="dado-exibido"><span>Telefone:</span> ${dados.get('tel')}</div>
+                <div class="dado-exibido"><span>Escolaridade:</span> ${dados.get('escolaridade')}</div>
+                <div class="dado-exibido"><span>Experiência:</span> ${dados.get('experiencia') || "Nenhuma"}</div>
+            `;
+
+            // Salva no LocalStorage para o Dashboard
+            let contagem = localStorage.getItem('cont_' + tipo) || 0;
+            localStorage.setItem('cont_' + tipo, parseInt(contagem) + 1);
+
+            document.getElementById('painel-concluido').style.display = 'block';
+            form.reset();
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function atualizarDashboard() {
+            document.getElementById('cont-func').innerText = localStorage.getItem('cont_func') || 0;
+            document.getElementById('cont-gerente').innerText = localStorage.getItem('cont_gerente') || 0;
+            document.getElementById('cont-jovem').innerText = localStorage.getItem('cont_jovem') || 0;
+        }
+
+        // Carrega o dashboard ao iniciar
+        window.onload = atualizarDashboard;
+    </script>
+</body>
+</html>
